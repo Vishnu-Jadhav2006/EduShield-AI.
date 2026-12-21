@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · EduShield AI{% endblock %}
+{% block content %}
+<section class="heading"><div><p class="eyebrow">OVERVIEW</p><h1>Student risk dashboard</h1><p class="muted">A transparent view of academic indicators that may need attention.</p></div></section>
+<section class="stats">
+  <div class="stat"><span>Total students</span><strong>{{ students|length }}</strong></div>
+  <div class="stat"><span>Average risk score</span><strong>{{ average }}<small>/100</small></strong></div>
+  {% for level in ["LOW","MEDIUM","HIGH","CRITICAL"] %}
+  <div class="stat"><span>{{ level|title }} risk</span><strong>{{ counts[level] }}</strong></div>
+  {% endfor %}
+</section>
+<section class="panel">
+  <div class="panel-head"><div><h2>Student records</h2><p class="muted">Select a student to see the factors behind their score.</p></div>
+  <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data" class="upload"><input type="file" name="file" accept=".csv" required><button>Import CSV</button></form></div>
+  {% if students %}
+  <div class="table-wrap"><table><thead><tr><th>Student</th><th>Department</th><th>Semester</th><th>Attendance</th><th>Marks</th><th>Risk</th></tr></thead><tbody>
+  {% for s in students %}
+  <tr><td><a href="{{ url_for('student_detail', student_id=s.student_id) }}">{{ s.name }}</a><small>{{ s.student_id }}</small></td><td>{{ s.department }}</td><td>{{ s.semester }}</td><td>{{ s.attendance }}%</td><td>{{ s.average_marks }}</td><td><span class="badge {{ s.risk_level|lower }}">{{ s.risk_level }} · {{ s.risk_score }}</span></td></tr>
+  {% endfor %}
+  </tbody></table></div>
+  {% else %}<p class="empty">No records yet. Import a CSV file to get started.</p>{% endif %}
+</section>
+<p class="hint">Risk scores are rule-based indicators for review. They should support—not replace—human judgement and student conversations.</p>
+{% endblock %}

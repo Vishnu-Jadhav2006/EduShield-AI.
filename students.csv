@@ -1,0 +1,6 @@
+student_id,name,department,semester,attendance,average_marks,assignment_completion,backlogs,previous_marks
+STU001,Aarav Patil,Computer Science,4,88,78,92,0,74
+STU002,Meera Kulkarni,Information Science,4,68,59,65,1,72
+STU003,Rohan Desai,Computer Science,6,54,48,50,2,63
+STU004,Ananya Rao,Electronics,2,81,69,78,0,68
+STU005,Kabir Shah,Information Science,6,72,61,58,1,75

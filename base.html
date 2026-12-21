@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}EduShield AI{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="{{ url_for('dashboard') }}">EduShield <span>AI</span></a><span class="tag">EXPLAINABLE STUDENT INSIGHTS</span></header>
+<main class="container">
+  {% with messages = get_flashed_messages() %}
+    {% for message in messages %}<div class="notice">{{ message }}</div>{% endfor %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer>EduShield AI · Rule-based insights, not an automated decision about a student.</footer>
+</body>
+</html>

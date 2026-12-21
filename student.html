@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ student.name }} · EduShield AI{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('dashboard') }}">← Back to dashboard</a>
+<section class="heading"><div><p class="eyebrow">STUDENT PROFILE · {{ student.student_id }}</p><h1>{{ student.name }}</h1><p class="muted">{{ student.department }} · Semester {{ student.semester }}</p></div><span class="badge large {{ student.risk_level|lower }}">{{ student.risk_level }} · {{ student.risk_score }}/100</span></section>
+<section class="stats four">
+  <div class="stat"><span>Attendance</span><strong>{{ student.attendance }}<small>%</small></strong></div>
+  <div class="stat"><span>Average marks</span><strong>{{ student.average_marks }}</strong></div>
+  <div class="stat"><span>Assignments</span><strong>{{ student.assignment_completion }}<small>%</small></strong></div>
+  <div class="stat"><span>Backlogs</span><strong>{{ student.backlogs }}</strong></div>
+</section>
+<section class="panel"><h2>Why this score?</h2>
+{% if student.reasons %}<ul class="reasons">{% for reason in student.reasons %}<li>{{ reason }}</li>{% endfor %}</ul>
+{% else %}<p class="muted">No risk triggers were identified by the current rules.</p>{% endif %}
+<p class="hint">This is an explainable screening aid, not a diagnosis or final academic judgement.</p></section>
+{% endblock %}
